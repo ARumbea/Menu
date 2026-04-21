@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SA Sushi — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #a8b598;
+    --sage-dark: #7d8a6d;
+    --sage-light: #c8d2b8;
+    --sage-bg: #d8ddc8;
+    --cream: #f5f1e4;
+    --cream-light: #faf7ec;
+    --text: #2c2c2c;
+    --muted: #6b6b6b;
+    --line: #c8c4b3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  header {
+    background: var(--cream-light);
+    text-align: center;
+    padding: 36px 20px 28px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .logo-row { display: flex; align-items: center; gap: 16px; }
+  .brand-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--text);
+    line-height: 1;
+    font-weight: 400;
+  }
+  .logo-svg { width: 60px; height: auto; }
+  .tagline {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .info-bar {
+    background: var(--sage-bg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--text);
+    letter-spacing: 0.5px;
+    font-weight: 400;
+  }
+  .info-item .icon { color: var(--sage-dark); font-size: 0.7rem; }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px 16px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid var(--sage-dark);
+    color: var(--sage-dark);
+    padding: 10px 22px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    font-weight: 500;
+  }
+  .tab-btn:hover { background: var(--sage-light); border-color: var(--sage-dark); }
+  .tab-btn.active {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+    color: var(--cream-light);
+  }
+  .section { display: none; padding: 32px 16px 48px; max-width: 980px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .section-title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px auto 28px;
+    width: 160px;
+  }
+  .ornament .line { flex: 1; height: 1px; background: var(--sage-dark); opacity: 0.5; }
+  .ornament .leaf { color: var(--sage-dark); font-size: 0.9rem; }
+  .img-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .img-card {
+    background: var(--cream-light);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: all 0.3s ease;
+  }
+  .img-card:hover {
+    border-color: var(--sage-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(125,138,109,0.15);
+  }
+  .img-card img { width: 100%; display: block; }
+  .img-card .label {
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: var(--text);
+    letter-spacing: 1.5px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    text-transform: uppercase;
+    font-weight: 500;
+    background: var(--sage-bg);
+  }
+  .price-tag {
+    display: inline-block;
+    background: var(--sage-dark);
+    color: var(--cream-light);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-left: 6px;
+    letter-spacing: 1px;
+    font-weight: 400;
+  }
+  footer {
+    text-align: center;
+    padding: 36px 20px 28px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    border-top: 1px solid var(--line);
+    background: var(--sage-bg);
+  }
+  footer .brand-mini {
+    color: var(--text);
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0;
+  }
+  @media (max-width: 500px) {
+    .brand-name { font-size: 2.8rem; }
+    .logo-svg { width: 44px; }
+    .img-grid { grid-template-columns: 1fr; }
+    .info-bar { gap: 14px; padding: 14px; }
+    .tab-btn { padding: 9px 14px; font-size: 0.7rem; letter-spacing: 1.5px; }
+    .section-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-row">
+      <span class="brand-name">sa</span>
+      <svg class="logo-svg" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#7d8a6d" opacity="0.85">
+          <path d="M40 8 Q40 50 40 92" stroke="#7d8a6d" stroke-width="1.5" fill="none"/>
+          <ellipse cx="28" cy="22" rx="9" ry="4" transform="rotate(-30 28 22)"/>
+          <ellipse cx="52" cy="30" rx="9" ry="4" transform="rotate(30 52 30)"/>
+          <ellipse cx="26" cy="42" rx="10" ry="4.5" transform="rotate(-25 26 42)"/>
+          <ellipse cx="54" cy="52" rx="10" ry="4.5" transform="rotate(25 54 52)"/>
+          <ellipse cx="28" cy="64" rx="9" ry="4" transform="rotate(-30 28 64)"/>
+          <ellipse cx="52" cy="74" rx="9" ry="4" transform="rotate(30 52 74)"/>
+          <ellipse cx="40" cy="6" rx="5" ry="3" transform="rotate(0 40 6)"/>
+        </g>
+      </svg>
+      <span class="brand-name">sushi</span>
+    </div>
+    <p class="tagline">Authentic · Handcrafted · Philadelphia</p>
+  </div>
+</header>
+
+<div class="info-bar">
+  <div class="info-item"><span class="icon">●</span> Wed–Sun · 4:00 PM – 9:30 PM</div>
+  <div class="info-item"><span class="icon">●</span> 2618 Rhawn St, Philadelphia PA 19152</div>
+  <div class="info-item"><span class="icon">●</span> 267-541-6033</div>
+  <div class="info-item"><span class="icon">●</span> Cash · Zelle · Venmo</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('menu-pt', this)">Cardápio</button>
+  <button class="tab-btn" onclick="showTab('menu-en', this)">Menu</button>
+  <button class="tab-btn" onclick="showTab('bandejas', this)">Bandejas</button>
+  <button class="tab-btn" onclick="showTab('combos', this)">Combos</button>
+</div>
+
+<div id="menu-pt" class="section active">
+  <p class="section-title">Cardápio</p>
+  <p class="section-sub">Menu Completo</p>
+  <div class="ornament"><div class="line"></div><span class="leaf">❦</span><div class="line"></div></div>
+  <div class="img-grid">
+    <div class="img-card"><img src="menu_pt1.jpg" alt="Cardápio Página 1" loading="lazy"><div class="label">Página 1</div></div>
+    <div class="img-card"><img src="menu_pt2.jpg" alt="Cardápio Página 2" loading="lazy"><div class="label">Página 2</div></div>
+  </div>
+</div>
+
+<div id="menu-en" class="section">
+  <p class="section-title">Menu</p>
+  <p class="section-sub">Full Menu</p>
+  <div class="ornament"><div class="line"></div><span class="leaf">❦</span><div class="line"></div></div>
+  <div class="img-grid">
+    <div class="img-card"><img src="menu_en1.jpg" alt="Menu Page 1" loading="lazy"><div class="label">Page 1</div></div>
+    <div class="img-card"><img src="menu_en2.jpg" alt="Menu Page 2" loading="lazy"><div class="label">Page 2</div></div>
+  </div>
+</div>
+
+<div id="bandejas" class="section">
+  <p class="section-title">Bandejas</p>
+  <p class="section-sub">Perfeitas para Compartilhar</p>
+  <div class="ornament"><div class="line"></div><span class="leaf">❦</span><div class="line"></div></div>
+  <div class="img-grid">
+    <div class="img-card"><img src="bandeja1.jpg" alt="Bandeja 1" loading="lazy"><div class="label">Bandeja 1 <span class="price-tag">$165 · 92 pcs</span></div></div>
+    <div class="img-card"><img src="bandeja2.jpg" alt="Bandeja 2" loading="lazy"><div class="label">Bandeja 2 <span class="price-tag">$160 · 104 pcs</span></div></div>
+    <div class="img-card"><img src="bandeja3.jpg" alt="Bandeja 3" loading="lazy"><div class="label">Bandeja 3 <span class="price-tag">$156 · 104 pcs</span></div></div>
+    <div class="img-card"><img src="bandeja4.jpg" alt="Bandeja 4" loading="lazy"><div class="label">Bandeja 4 <span class="price-tag">$181 · 104 pcs</span></div></div>
+  </div>
+</div>
+
+<div id="combos" class="section">
+  <p class="section-title">Combos</p>
+  <p class="section-sub">Caixas Individuais</p>
+  <div class="ornament"><div class="line"></div><span class="leaf">❦</span><div class="line"></div></div>
+  <div class="img-grid">
+    <div class="img-card"><img src="combo1.jpg" alt="Combos 1-4" loading="lazy"><div class="label">Boxes 1 · 2 · 3 · 4</div></div>
+    <div class="img-card"><img src="combo2.jpg" alt="Combos 5-8" loading="lazy"><div class="label">Boxes 5 · 6 · 7 · 8</div></div>
+  </div>
+</div>
+
+<footer>
+  <span class="brand-mini">sa <span style="color:#7d8a6d;">❦</span> sushi</span>
+  Para pedidos, fale conosco pelo WhatsApp<br>
+  <span style="color:#888; font-size:0.7rem; letter-spacing:1px;">© SA Sushi · Philadelphia, PA</span>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
